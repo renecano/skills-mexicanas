@@ -42,7 +42,7 @@ Si tu red sale por un proxy, define `NODE_USE_ENV_PROXY=1` (Node 22.21, 24 o pos
 
 ## Demo
 
-La página de `web/` usa los mismos módulos que las skills. Todo se calcula en el navegador, salvo dos consultas que pasan por `api/`: el tipo de cambio, para no exponer el token, y la vigencia de un CFDI, porque el SAT no admite peticiones desde un navegador.
+La página de `web/` usa los mismos módulos que las skills. Todo se calcula en el navegador, salvo la vigencia de un CFDI, que pasa por `api/` porque el SAT no admite peticiones desde un navegador. La demo no consulta a Banxico: convierte con el tipo de cambio que escribas.
 
 ```bash
 npm run dev    # http://localhost:3000
@@ -50,8 +50,7 @@ npm run dev    # http://localhost:3000
 
 ### Desplegar en Vercel
 
-1. Importa el repositorio en [vercel.com/new](https://vercel.com/new). `vercel.json` ya trae la configuración.
-2. Agrega `BANXICO_TOKEN` en Settings, Environment Variables. Sin ese token la demo funciona, menos la consulta a Banxico.
+Importa el repositorio en [vercel.com/new](https://vercel.com/new). `vercel.json` ya trae la configuración y no hacen falta variables de entorno.
 
 La página publicada incluye el código de las skills, aunque el repositorio sea privado.
 

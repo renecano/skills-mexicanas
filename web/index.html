@@ -36,22 +36,20 @@
     </section>
 
     <section id="banxico" data-skill="tipo-de-cambio-banxico" data-comando="node scripts/tipo-de-cambio.mjs convertir 1500 --moneda USD">
-      <h2>Tipo de cambio de Banxico</h2>
-      <p>Consulta el último valor publicado, o escribe uno para convertir sin consultar.</p>
+      <h2>Convertir a pesos</h2>
+      <p>Escribe el tipo de cambio que quieras usar. Esta demo no consulta a Banxico; la skill sí lo hace, con tu propio token.</p>
       <form class="controles" id="banxico-forma">
         <label>Monto<input name="monto" inputmode="decimal" value="1500" autocomplete="off"></label>
         <label>Moneda
           <select name="moneda">
-            <option value="USD">Dólar, para pagos</option>
-            <option value="FIX">Dólar FIX</option>
+            <option value="USD">Dólar</option>
             <option value="EUR">Euro</option>
             <option value="JPY">Yen</option>
             <option value="GBP">Libra</option>
             <option value="CAD">Dólar canadiense</option>
           </select>
         </label>
-        <label>Tipo de cambio (opcional)<input name="valor" inputmode="decimal" placeholder="El de Banxico" autocomplete="off"></label>
-        <button>Convertir a pesos</button>
+        <label>Tipo de cambio<input name="valor" inputmode="decimal" placeholder="Pesos por unidad" autocomplete="off"></label>
       </form>
       <div class="resultado" id="banxico-resultado" aria-live="polite"></div>
     </section>

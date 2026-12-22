@@ -111,32 +111,18 @@ for (const b of document.querySelectorAll('[data-ejemplo]')) {
 }
 
 // ---------- Banxico
-$('#banxico-forma').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const monto = f.get('monto').replace(/[\s,$]/g, '');
-  const manual = f.get('valor').replace(/[\s,$]/g, '');
-  const moneda = f.get('moneda') === 'FIX' ? 'USD' : f.get('moneda');
+function cambio() {
+  const f = new FormData($('#banxico-forma'));
+  const [monto, valor] = ['monto', 'valor'].map((n) => f.get(n).replace(/[\s,$]/g, ''));
+  if (!monto || !valor) return mostrar('banxico');
   try {
-    let tc = { valor: manual };
-    convertir(monto, manual || '1');
-    if (!manual) {
-      mostrar('banxico', nota('Consultando a Banxico…'));
-      const res = await fetch(`api/tipo-cambio?moneda=${f.get('moneda')}`);
-      tc = await res.json().catch(() => ({ error: 'La consulta a Banxico falló.' }));
-      if (!res.ok) {
-        mostrar('banxico', veredicto('Sin dato de Banxico', 'cuidado'), nota(`${tc.error} Puedes escribir tú el tipo de cambio para convertir.`));
-        return;
-      }
-    }
     mostrar('banxico',
-      veredicto(`${dinero(convertir(monto, tc.valor))} pesos`),
-      nota(`${dinero(monto)} ${moneda} a ${tc.valor} pesos.`),
-      tc.titulo && datos([['Fecha del dato', fechaLarga(tc.fecha)], ['Serie', `${tc.serie}, ${tc.titulo}`]]));
-  } catch (error) {
-    mostrar('banxico', veredicto('Revisa los datos', 'mal'), nota(error.codigo ? error.message : 'No se pudo hacer la consulta. Intenta de nuevo.'));
+      veredicto(`${dinero(convertir(monto, valor))} pesos`),
+      nota(`${dinero(monto)} ${f.get('moneda')} a ${valor} pesos, el tipo de cambio que escribiste.`));
+  } catch (e) {
+    mostrar('banxico', veredicto('Revisa los datos', 'mal'), nota(e.message));
   }
-});
+}
 
 // ---------- CURP y RFC
 function identidad() {
@@ -199,7 +185,7 @@ function agrupar(dias) {
 }
 
 $('#inhabiles-forma').elements.desde.value = hoyEnMexico();
-for (const [id, f] of [['identidad', identidad], ['paquetes', paquetes], ['inhabiles', inhabiles]]) {
+for (const [id, f] of [['banxico', cambio], ['identidad', identidad], ['paquetes', paquetes], ['inhabiles', inhabiles]]) {
   const forma = $(`#${id}-forma`);
   forma.addEventListener('input', f);
   forma.addEventListener('submit', (e) => e.preventDefault());
