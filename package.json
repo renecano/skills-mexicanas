@@ -1,0 +1,14 @@
+{
+  "name": "skills-mexicanas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skills para agentes de IA enfocadas en México: CFDI, tipo de cambio de Banxico, CURP y RFC, paqueterías y días inhábiles",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node herramientas/construir.mjs",
+    "dev": "node herramientas/construir.mjs && node herramientas/servir.mjs"
+  }
+}

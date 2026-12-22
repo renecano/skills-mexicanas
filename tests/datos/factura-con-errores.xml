@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Comprobante ficticio para pruebas. Ni las empresas, ni los RFC, ni el folio fiscal, ni los sellos existen. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Serie="A" Folio="1024" Fecha="2026-12-15T10:30:00" FormaPago="03" MetodoPago="PPD" NoCertificado="30001000000500009999" Certificado="MIIC9DCCAdygAwIBAgIUMzAwMDEwMDAwMDA1MDAwMDk5OTkwDQYJKoZIhvcNAQELBQAwNDEbMBkGA1UEAwwSUEFQRUxFUklBIEZJQ1RJQ0lBMRUwEwYDVQQtDAxQRkkyMDAxMTVBQjQwHhcNMjQwMTAxMDAwMDAwWhcNMjgwMTAxMDAwMDAwWjA0MRswGQYDVQQDDBJQQVBFTEVSSUEgRklDVElDSUExFTATBgNVBC0MDFBGSTIwMDExNUFCNDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAK9SnbAXE0vSeyjxdcklro7CJ1j2NsakkM+6RtYD1h8CSJSCRrUK/UO65oMJXhegu7/YkDyEFSfcj0Qt3OY6Z65siHnfe2oTV4bkECaz2M/e1JY5PYLGRUeEyrVUzoEGWVTtWWzSebmzj2LVOUWYcLTldIPwsyzJW7CVL+afbo8UjLO++sJJ0fRoTAJ/wKdTxGbyI5u+Y4btDO0nh9HgUWFpyCANfrrDOsbFtDMHtSa9RIigvNrjMYdjm0e+bLx5lU3kgYlJpPvnphf6NzQgrrL8XOOidb6yHXyupO1RYzJynwwtH7gQkn7BNqjxpFTlWAU8hDUTFKqDadU5mQGhLvUCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEASdU+3hBmfDarDx4pihw+tGNw7Yk5Uwz6Wxxy1FUbl0dzuZqf5HiMNG4EC7oipCf/6MPBLOm08oNQt6uDEhMZuOuXX+Kbk4K6ZXbPEB9IzcKg3DF1n9V5jC5VkoBThGvWAmu3uVjLICTMMH0mc8dkVuAuBFHA5duww2p1/wlyQVMU47+x7p4a51AyE5ASDU15c1r7QIX3kCcs+dHlstyH5Trv76aD0+kwX8Mu9r9bgwuJc4xbSl3u5uAZRoB1iw7CPinF7TyUic8zOL4JICBzR37ulmKCPuvanXQdEl04zhrizJ7TVecuXKRl1opOcLjUvUwc3PIQhiCrAN4Xx3Q1Jg==" Sello="JxmKk3kr3OINffcCGuG7l4rijlCZE9H62gwe1cbSDXSqTWkQFJl0jhP33+9kpZ/Z5yPiWduYaY6oXH2mrFyPcg3miQeGnx4W4dEUUIFOuCehYeoKFBkqzlYzmFnkY+KFsLJG96Ujm++hhZnFRZYL4cYFn5NyBEyYxESf9+JcvBLwumpw4X31+C5EqlhlnGsMoQK8+EsNuVqkayNEm3kO7tvSHvBj0Ra0ni4CdpHrLjB0bbJxjEbXlLmB4VUHTeuhTA3Wy4L6asRo6Xz7Gohh+H2xdyAwyc/epeCVC5vo2tbrhWGhXzEWCU77gf20wICmnuQKI2C8opPCp+R589Zmfr==" SubTotal="1580.00" Descuento="80.00" Moneda="MXN" Total="1840.00" TipoDeComprobante="I" Exportacion="01" LugarExpedicion="52140">
+  <cfdi:Emisor Rfc="PFI200115AB4" Nombre="PAPELERIA FICTICIA" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="PEFA900520QX4" Nombre="ANA PEREZ FICTICIA" DomicilioFiscalReceptor="50000" RegimenFiscalReceptor="626" UsoCFDI="D01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="14111507" Cantidad="10" ClaveUnidad="XPK" Descripcion="Papel bond carta, paquete de 500 hojas" ValorUnitario="118.00" Importe="1180.00" Descuento="80.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="1100.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="176.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ClaveProdServ="44121701" Cantidad="5" ClaveUnidad="XBX" Descripcion="Bolígrafo azul, caja con 12 &amp; repuesto" ValorUnitario="80.00" Importe="400.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="400.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="64.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="240.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="1500.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="240.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" Version="1.1" UUID="00000000-0000-4000-8000-000000001024" FechaTimbrado="2026-12-15T10:31:12" RfcProvCertif="PFI200115AB4" SelloCFD="JxmKk3kr3OINffcCGuG7l4rijlCZE9H62gwe1cbSDXSqTWkQFJl0jhP33+9kpZ/Z5yPiWduYaY6oXH2mrFyPcg3miQeGnx4W4dEUUIFOuCehYeoKFBkqzlYzmFnkY+KFsLJG96Ujm++hhZnFRZYL4cYFn5NyBEyYxESf9+JcvBLwumpw4X31+C5EqlhlnGsMoQK8+EsNuVqkayNEm3kO7tvSHvBj0Ra0ni4CdpHrLjB0bbJxjEbXlLmB4VUHTeuhTA3Wy4L6asRo6Xz7Gohh+H2xdyAwyc/epeCVC5vo2tbrhWGhXzEWCU77gf20wICmnuQKI2C8opPCp+R589Zmfr==" NoCertificadoSAT="30001000000500009999" SelloSAT="RklDVElDSU8="/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

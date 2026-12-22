@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills mexicanas</title>
+  <meta name="description" content="Cinco skills para que un agente de IA entienda CFDI, tipo de cambio de Banxico, CURP y RFC, guías de paquetería y días inhábiles de México.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Skills mexicanas</h1>
+    <p>Cinco habilidades para que tu agente de IA resuelva trámites y datos de México. Pruébalas aquí: usan el mismo código que se instala en el agente.</p>
+  </header>
+
+  <nav aria-label="Skills">
+    <a href="#cfdi">Factura CFDI</a>
+    <a href="#banxico">Tipo de cambio</a>
+    <a href="#identidad">CURP y RFC</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#inhabiles">Días inhábiles</a>
+  </nav>
+
+  <main>
+    <section id="cfdi" data-skill="leer-cfdi" data-comando="node scripts/leer.mjs factura.xml --estado">
+      <h2>Leer y validar una factura</h2>
+      <p>Abre el XML de un CFDI 3.3 o 4.0. Se revisa en tu navegador y no se sube a ningún lado.</p>
+      <div class="controles">
+        <label class="boton">Elegir XML<input type="file" id="cfdi-archivo" accept=".xml,text/xml,application/xml"></label>
+        <button type="button" class="secundario" data-ejemplo="factura-ficticia.xml">Ejemplo correcto</button>
+        <button type="button" class="secundario" data-ejemplo="factura-con-errores.xml">Ejemplo con errores</button>
+      </div>
+      <div class="resultado" id="cfdi-resultado" aria-live="polite"></div>
+    </section>
+
+    <section id="banxico" data-skill="tipo-de-cambio-banxico" data-comando="node scripts/tipo-de-cambio.mjs convertir 1500 --moneda USD">
+      <h2>Tipo de cambio de Banxico</h2>
+      <p>Consulta el último valor publicado, o escribe uno para convertir sin consultar.</p>
+      <form class="controles" id="banxico-forma">
+        <label>Monto<input name="monto" inputmode="decimal" value="1500" autocomplete="off"></label>
+        <label>Moneda
+          <select name="moneda">
+            <option value="USD">Dólar, para pagos</option>
+            <option value="FIX">Dólar FIX</option>
+            <option value="EUR">Euro</option>
+            <option value="JPY">Yen</option>
+            <option value="GBP">Libra</option>
+            <option value="CAD">Dólar canadiense</option>
+          </select>
+        </label>
+        <label>Tipo de cambio (opcional)<input name="valor" inputmode="decimal" placeholder="El de Banxico" autocomplete="off"></label>
+        <button>Convertir a pesos</button>
+      </form>
+      <div class="resultado" id="banxico-resultado" aria-live="polite"></div>
+    </section>
+
+    <section id="identidad" data-skill="validar-curp-rfc" data-comando="node scripts/validar.mjs PEFA900520MMCRCN04">
+      <h2>Validar CURP o RFC</h2>
+      <p>Revisa estructura, fecha y dígito verificador sin salir del navegador. No confirma que esté registrado.</p>
+      <form class="controles" id="identidad-forma">
+        <label class="ancho">CURP o RFC<input name="valor" value="PEFA900520MMCRCN04" maxlength="30" autocomplete="off" spellcheck="false" class="clave"></label>
+      </form>
+      <div class="resultado" id="identidad-resultado" aria-live="polite"></div>
+    </section>
+
+    <section id="paquetes" data-skill="rastrear-paquetes" data-comando="node scripts/rastrear.mjs 1Z5R89390357567127">
+      <h2>Reconocer una guía</h2>
+      <p>Identifica la paquetería por el formato y el dígito de control, y te lleva al rastreo oficial.</p>
+      <form class="controles" id="paquetes-forma">
+        <label class="ancho">Número de guía<input name="guia" value="1Z5R89390357567127" maxlength="60" autocomplete="off" spellcheck="false" class="clave"></label>
+      </form>
+      <div class="resultado" id="paquetes-resultado" aria-live="polite"></div>
+    </section>
+
+    <section id="inhabiles" data-skill="dias-inhabiles-mexico" data-comando="node scripts/inhabiles.mjs sumar 2026-12-15 10 --calendario fiscal">
+      <h2>Calcular un plazo en días hábiles</h2>
+      <p>El resultado cambia según el calendario: el laboral, el de los bancos y el del SAT no coinciden.</p>
+      <form class="controles" id="inhabiles-forma">
+        <label>Desde<input type="date" name="desde" required></label>
+        <label>Días hábiles<input type="number" name="dias" min="1" max="250" value="10" required></label>
+        <fieldset>
+          <legend>Calendario</legend>
+          <label><input type="radio" name="calendario" value="laboral" checked>Laboral</label>
+          <label><input type="radio" name="calendario" value="bancario">Bancos</label>
+          <label><input type="radio" name="calendario" value="fiscal">SAT</label>
+        </fieldset>
+      </form>
+      <div class="resultado" id="inhabiles-resultado" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Los ejemplos son ficticios. Esta página es una ayuda y no sustituye al SAT, a Banxico, a RENAPO ni a un contador.</p>
+  </footer>
+</body>
+</html>
