@@ -38,6 +38,8 @@ Van en variables de entorno. Sin ellas, las skills lo dicen y siguen con lo que 
 | `DHL_API_KEY` | [developer.dhl.com](https://developer.dhl.com) | Reconoce la guía y da el enlace |
 | `FEDEX_CLIENT_ID` y `FEDEX_CLIENT_SECRET` | [developer.fedex.com](https://developer.fedex.com) | Reconoce la guía y da el enlace |
 
+Si tu red sale por un proxy, define `NODE_USE_ENV_PROXY=1` (Node 22.21, 24 o posterior) para que Node respete `HTTPS_PROXY`.
+
 ## Demo
 
 La página de `web/` usa los mismos módulos que las skills. Todo se calcula en el navegador, salvo dos consultas que pasan por `api/`: el tipo de cambio, para no exponer el token, y la vigencia de un CFDI, porque el SAT no admite peticiones desde un navegador.
